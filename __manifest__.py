@@ -1,15 +1,13 @@
 {
     'name': 'Autoescuela',
-    'version': '1.0',
     'category': 'Services',
+    'version': '1.0',
     'summary': 'Gestión de autoescuelas, profesores, alumnos y exámenes',
-    'depends': ['base'],
+    'author': "Libio Basurto",
     'data': [
         'security/ir.model.access.csv',
         'data/autoescuela_sequence.xml',
         'views/autoescuela_menus.xml',
     ],
-    'installable': True,
     'application': True,
-    'license': 'LGPL-3',
 }
