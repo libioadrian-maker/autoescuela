@@ -50,15 +50,6 @@ class Profesor(models.Model):
     antiguedad = fields.Integer(string='Antigüedad', compute='_compute_antiguedad', store=True)
     alumno_ids = fields.One2many('autoescuela.alumno', 'profesor_id', string='Alumnos')
 
-    @api.depends('incorporacion')
-    def _compute_antiguedad(self):
-        hoy = fields.Date.today()
-        for record in self:
-            record.antiguedad = (
-                max(relativedelta(hoy, record.incorporacion).years, 0)
-                if record.incorporacion else 0
-            )
-
 
 class Alumno(models.Model):
     _name = 'autoescuela.alumno'
